@@ -36,8 +36,8 @@ def span(v, w, limit=3):
 def plot_span(v, w, title):
     points = span(v, w)
     xs = [p[0] for p in points]   # all the x axis values of the points in the span
-    ys = [p[1] for p in points]     # all thr y axis values of the points in the span
-    plt.scatter(xs, ys, s = 0.5)
+    ys = [p[1] for p in points]     # all the y axis values of the points in the span
+    plt.scatter(xs, ys, s = 10)
     plt.title(title)
     plt.axis('equal')   # keep squares square
     plt.grid(True)
