@@ -17,10 +17,10 @@ import matplotlib.pyplot as plt
 
 def transform(v, matrix):
     result = []
-    for Row in matrix:
+    for row in matrix:
         total = 0
-        for i in range(len(Row)):
-            total += Row[i] * v[i]
+        for i in range(len(row)):
+            total += row[i] * v[i]
         result.append(total)
     return result
 
@@ -61,7 +61,6 @@ if __name__ == "__main__":
     R = [[0, -1], [1, 0]]          # rotate 90° left (columns [0, 1] and [-1, 0])
     print(transform([1, 0], R))    # [0, 1]   -> î lands at column 1
     print(transform([0, 1], R))    # [-1, 0]  -> ĵ lands at column 2
-        # See the three famous transformations
     plot_square([[2, 0], [0, 3]], "Stretch: 2x wide, 3x tall")
     plot_square([[0, -1], [1, 0]], "Rotate 90° left")
     plot_square([[1, 1], [0, 1]], "Shear: top slides right")
