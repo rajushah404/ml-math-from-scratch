@@ -1,26 +1,68 @@
+# Day 2: Linear Combination, Span, Basis
+#
+# Linear combination: scale some vectors, then add them  ->  a·v + b·w
+# Span: every vector you can reach by scaling and adding your vectors
+# Dependent: one vector is a scaled copy of the other (same line, no new direction)
+# Basis: independent vectors that span the whole space (in 2D you need exactly 2)
 
 
-# Span is all the all the possible vector that can be formed by scaling and adding the vectors in a given set. 
-# In other words, the span of a set of vectors is the collection of all linear combinations of those vectors.
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+from day1_vectors import add, scalar_multiply
+
+
+# 1. Linear combination of two vectors
+def linear_combination(v, w, a, b):
+    scaled_v = scalar_multiply(a, v)
+    scaled_w = scalar_multiply(b, w)
+    return add(scaled_v, scaled_w)
 
 
 
 
+# 2. Span of two vectors
+def span(v, w, limit=3):
+    points = []
+    for a in range(-limit, limit + 1):        # a = -3, -2, ... 3
+        for b in range(-limit, limit + 1):    # for EACH a, try every b
+            points.append(linear_combination(a, v, b, w))
+    return points
 
-from day1_vectors import scalar_multiply
+
+# 3. Plot the span so we can see it 
+
+def plot_span(v, w, title):
+    points = span(v, w)
+    xs = [p[0] for p in points]   # all the x axis values of the points in the span
+    ys = [p[1] for p in points]     # all thr y axis values of the points in the span
+    plt.scatter(xs, ys, s = 0.5)
+    plt.title(title)
+    plt.axis('equal')   # keep squares square
+    plt.grid(True)
+    plt.show()
 
 
-def span(vectors):
-    # Initialize an empty list to store the span
-    span_vectors = []
-    
-    # Iterate through each vector in the input list
-    for vector in vectors:
-        # For each vector, we can scale it by any scalar (for simplicity, we will use integers from -10 to 10)
-        for scalar in range(-10, 11):
-            scaled_vector = scalar_multiply(scalar, vector)
-            span_vectors.append(scaled_vector)
-    
-    return span_vectors
 
-print(span([[1, 2], [3, 4]]))  # Output: All possible linear combinations of the vectors [1, 2] and [3, 4]
+# Ranking How many truly different directions ?
+
+def rank(v, w):
+    matrix = np.column_stack((v, w))  # stack the vectors as columns in a matrix
+    return np.linalg.matrix_rank(matrix)  # compute the rank of the matrix
+
+
+if __name__ == "__main__":
+    # Linear combination: build [3, 5] from [1, 1] and [1, 2]
+    print(linear_combination(1, [1, 1], 2, [1, 2]))   # [3, 5]
+
+    # Span: 7 values of a × 7 values of b = 49 points
+    print(len(span([1, 2], [3, 4])))                  # 49
+
+    # Independent vs dependent
+    print(rank([1, 0], [1, 2]))   # 2 -> independent (fills the plane)
+    print(rank([1, 2], [2, 4]))   # 1 -> dependent (only a line)
+
+    # See it
+    plot_span([1, 0], [1, 2], "Different directions: fills the plane")
+    plot_span([1, 2], [2, 4], "Same direction: only a line")
