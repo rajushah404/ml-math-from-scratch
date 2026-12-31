@@ -14,7 +14,7 @@ from day1_vectors import add, scalar_multiply
 
 
 # 1. Linear combination of two vectors
-def linear_combination(v, w, a, b):
+def linear_combination(a,v, b, w):
     scaled_v = scalar_multiply(a, v)
     scaled_w = scalar_multiply(b, w)
     return add(scaled_v, scaled_w)
