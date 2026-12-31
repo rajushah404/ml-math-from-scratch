@@ -1,5 +1,5 @@
 
-# Vector can be define as the ordered collection of numbers. 
+# Vector can be defined as the ordered collection of numbers. 
 # It can be represented as a list or an array. In mathematics, 
 # vectors are often represented as arrows in space, with both magnitude and direction. 
 # In programming, vectors can be implemented using various data structures, 
