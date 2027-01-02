@@ -26,10 +26,6 @@ def transform(v, matrix):
 
 
 
-
-
-
-
 def plot_square (matrix, title):
     # The 4 corners of a unit square (5th point repeats the first to close the shape)
     corners = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]
