@@ -1,6 +1,6 @@
 """
 Linear Algebra From Scratch: Vector and Matrix classes
-Built in Week 1 of my ML journey (Days 1–5 combined).
+Built in Week 1 of my ML journey (Days 1 to 5 combined).
 """
 
 
