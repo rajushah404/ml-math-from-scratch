@@ -56,3 +56,14 @@ if __name__ == "__main__":
     print(dot_product([2, 1], [1, 3]))
     print(vector_length([3, 4]))
     print(cosine_similarity([1, 0], [0, 1]))
+    print(cosine_similarity([1, 1], [2, 2]))   # 1.0 -> same direction
+    print(dot_product([3, 4], [-3, -4]))       # -25 -> opposite directions\
+    sentences = ["i love learning ai", "i love learning math", "the weather is cold today"]
+    words = sorted(set(" ".join(sentences).split()))
+    print("Words:", words)
+    def to_vector(sentence):
+        return [sentence.split().count(w) for w in words]
+
+    vecs = [to_vector(s) for s in sentences]
+    print("1 vs 2:", cosine_similarity(vecs[0], vecs[1]))   # about 0.75
+    print("1 vs 3:", cosine_similarity(vecs[0], vecs[2]))   # 0.0
