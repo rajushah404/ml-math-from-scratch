@@ -124,8 +124,6 @@ R x S      True
 
 ## Why this matters for ML
 
-## Why this matters for ML
-
 - **Data is vectors:** Every row of data is a vector. In AI, words and sentences also become vectors.
 - **Layers are matrices:** A neural network layer is a matrix that transforms a vector, just like my `transform` function from Day 3.
 - **Many layers = composition:** A network with many layers does transformations one after another, like my Day 4 matrix multiplication. Changing the order changes the result.
