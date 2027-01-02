@@ -124,9 +124,12 @@ R x S      True
 
 ## Why this matters for ML
 
-<!-- Write: how vectors, matrices and the dot product connect to ML.
-     Hints: data rows are vectors, a neural network layer is W @ x,
-     stacked layers are composition, embeddings + cosine similarity power search and RAG. -->
+## Why this matters for ML
+
+- **Data is vectors:** Every row of data is a vector. In AI, words and sentences also become vectors.
+- **Layers are matrices:** A neural network layer is a matrix that transforms a vector, just like my `transform` function from Day 3.
+- **Many layers = composition:** A network with many layers does transformations one after another, like my Day 4 matrix multiplication. Changing the order changes the result.
+- **Similarity = meaning:** AI search turns questions and documents into vectors and uses cosine similarity to find the most similar ones, like my Day 5 sentence example.
 
 ## How to run
 
