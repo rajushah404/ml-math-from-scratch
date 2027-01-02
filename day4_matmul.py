@@ -49,13 +49,13 @@ if __name__ == "__main__":
     print("RS:", RS)
     print(SR == RS)  # False
 
-    #Composition Check : doing R then S is the same as doing S then R
+    #3. Composition Check : doing R then S step by step = using the one combined matrix S × R
 
     v  = [1, 2]
     step_by_step = transform(transform(v, R), S)  # R first, then S
     combined = transform(v, SR)  # One Matrix does both transformations
 
-        # 4. Size check: this should raise an error
+    # 4. Size check: this should raise an error
     try:
         matrix_multiply([[1, 2, 3]], [[1, 2, 3]])  # 1×3 times 1×3: not allowed
     except ValueError as e:
