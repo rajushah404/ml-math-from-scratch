@@ -31,6 +31,3 @@ if __name__ == "__main__":
     }
     for name, M in tests.items():
         print(name, determinant(M), round(np.linalg.det(np.array(M))))
-
-    for name, M in tests.items():
-        print(name)
